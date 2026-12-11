@@ -1,0 +1,15 @@
+name: Build ISO
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Распаковать
+        run: unzip -q aios-kit.zip
+      - name: Собрать ISO
+        run: sudo bash aios/build-iso.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tickwork-iso
+          path: aios/*.iso
